@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kishore.dev — Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ── BOOT SCREEN ──────────────────────────────────────────── -->
+<div id="boot-screen">
+  <canvas id="matrix-canvas"></canvas>
+  <div id="boot-text">
+    <div id="ascii-logo">
+<pre>
+ ██╗  ██╗██╗███████╗██╗  ██╗ ██████╗ ██████╗ ███████╗
+ ██║ ██╔╝██║██╔════╝██║  ██║██╔═══██╗██╔══██╗██╔════╝
+ █████╔╝ ██║███████╗███████║██║   ██║██████╔╝█████╗  
+ ██╔═██╗ ██║╚════██║██╔══██║██║   ██║██╔══██╗██╔══╝  
+ ██║  ██╗██║███████║██║  ██║╚██████╔╝██║  ██║███████╗
+ ╚═╝  ╚═╝╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝
+              //Portfolio — v2.0.26
+</pre>
+    </div>
+    <div id="boot-log"></div>
+    <div id="boot-progress-bar"><div id="boot-fill"></div></div>
+    <div id="boot-hint">Initializing portfolio OS v2.0.26...</div>
+  </div>
+</div>
+
+<!-- ── DESKTOP ───────────────────────────────────────────────── -->
+<div id="desktop" class="hidden">
+
+  <!-- Taskbar -->
+  <div id="taskbar">
+    <div id="taskbar-left">
+      <button class="taskbar-btn" id="start-btn" onclick="toggleStartMenu()">⊞ START</button>
+      <div id="start-menu" class="hidden">
+        <div class="sm-header">KISHORE.OS <span>v2.0.26</span></div>
+        <div class="sm-item" onclick="openWindow('about')">👤 about.exe</div>
+        <div class="sm-item" onclick="openWindow('skills')">⚡ skills.json</div>
+        <div class="sm-item" onclick="openWindow('projects')">📁 projects/</div>
+        <div class="sm-item" onclick="openWindow('terminal')">💻 terminal.sh</div>
+        <div class="sm-item" onclick="openWindow('contact')">📨 contact.txt</div>
+        <div class="sm-divider"></div>
+        <div class="sm-item" onclick="triggerEasterEgg()">🐧 sudo --fun</div>
+      </div>
+    </div>
+    <div id="taskbar-center">
+      <span id="taskbar-title" class="glitch" data-text="KISHORE.OS">KISHORE.OS</span>
+    </div>
+    <div id="taskbar-right">
+      <span id="clock"></span>
+      <div class="status-dot"></div>
+    </div>
+  </div>
+
+  <!-- Desktop Icons -->
+  <div id="desktop-icons">
+    <div class="d-icon" ondblclick="openWindow('about')">
+      <div class="d-icon-img">👤</div><span>about.exe</span>
+    </div>
+    <div class="d-icon" ondblclick="openWindow('skills')">
+      <div class="d-icon-img">⚡</div><span>skills.json</span>
+    </div>
+    <div class="d-icon" ondblclick="openWindow('projects')">
+      <div class="d-icon-img">📁</div><span>projects/</span>
+    </div>
+    <div class="d-icon" ondblclick="openWindow('terminal')">
+      <div class="d-icon-img">💻</div><span>terminal.sh</span>
+    </div>
+    <div class="d-icon" ondblclick="openWindow('contact')">
+      <div class="d-icon-img">📨</div><span>contact.txt</span>
+    </div>
+  </div>
+
+  <!-- Desktop hint -->
+  <div id="desktop-hint">Double-click an icon or use START menu</div>
+
+  <!-- ══ WINDOWS ══════════════════════════════════════════════ -->
+
+  <!-- ABOUT window -->
+  <div class="win" id="win-about" style="top:80px;left:60px;width:560px;">
+    <div class="win-bar" onmousedown="dragStart(event,'win-about')">
+      <span class="win-title">📄 about.exe — [Process: portfolio]</span>
+      <div class="win-controls">
+        <button onclick="minimizeWindow('about')">─</button>
+        <button onclick="closeWindow('about')">✕</button>
+      </div>
+    </div>
+    <div class="win-body">
+      <div class="about-avatar">
+        <div class="avatar-ring">
+          <div class="avatar-inner">
+            <span style="font-size:3rem;">👨‍💻</span>
+          </div>
+          <svg class="ring-svg" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="54" class="ring-track"/>
+            <circle cx="60" cy="60" r="54" class="ring-progress"/>
+          </svg>
+        </div>
+        <div class="status-badge">● Available for Hire</div>
+      </div>
+      <div class="about-info">
+        <h1 class="about-name glitch" data-text="Kishore K">Kishore K</h1>
+        <div class="about-role">
+          <span class="typed-role" id="typed-role"></span><span class="cursor-blink">|</span>
+        </div>
+        <p class="about-bio">
+          Final-year BCA student at <strong>Bishop Thorp College</strong> obsessed with LLMs,AI Systems and AI Integration,and making computers do things they "shouldn't" be able to do.
+          I write code at 2 AM, drink coffee at 4 AM, and push to main at 6 AM ☕.
+        </p>
+        <div class="about-stats">
+          <div class="stat"><span class="stat-val">50k+</span><span class="stat-lbl">Lines of code</span></div>
+          <div class="stat"><span class="stat-val">7</span><span class="stat-lbl">Projects Completed</span></div>
+          <div class="stat"><span class="stat-val">7.0</span><span class="stat-lbl">GPA</span></div>
+          <div class="stat"><span class="stat-val">∞</span><span class="stat-lbl">Bugs fixed</span></div>
+        </div>
+        <div class="about-links">
+          <a href="https://github.com/kishore-cpu" class="pill-link">🐙 GitHub</a>
+          <a href="https://www.linkedin.com/in/k-kishore-350b00330?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="pill-link">💼 LinkedIn</a>
+          <a href="#" class="pill-link">📄 Resume</a>
+          <a href="mailto:kishoreloveksr@gmail.com" class="pill-link">📧 Email</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS window -->
+  <div class="win" id="win-skills" style="top:80px;left:650px;width:480px;">
+    <div class="win-bar" onmousedown="dragStart(event,'win-skills')">
+      <span class="win-title">⚡ skills.json — [Read-only]</span>
+      <div class="win-controls">
+        <button onclick="minimizeWindow('skills')">─</button>
+        <button onclick="closeWindow('skills')">✕</button>
+      </div>
+    </div>
+    <div class="win-body skills-body">
+      <div class="json-viewer">
+        <span class="json-brace">{</span><br/>
+        &nbsp;&nbsp;<span class="json-key">"languages"</span><span class="json-colon">:</span>
+        <span class="json-arr">[</span>
+        <span class="json-str">"Python"</span>, <span class="json-str">"Java"</span>,
+        <span class="json-str">"C++"</span>, <span class="json-str">"JavaScript"</span>
+        <span class="json-arr">]</span>,<br/>
+        &nbsp;&nbsp;<span class="json-key">"systems"</span><span class="json-colon">:</span>
+        <span class="json-arr">[</span>
+        <span class="json-str">"Linux"</span>, <span class="json-str">"Docker"</span>,
+        <span class="json-str">"Kubernetes"</span>, <span class="json-str">"AWS"</span>
+        <span class="json-arr">]</span>,<br/>
+        &nbsp;&nbsp;<span class="json-key">"focus_areas"</span><span class="json-colon">:</span>
+        <span class="json-arr">[</span>
+        <span class="json-str">"Software Engineering"</span>, <span class="json-str">"AI Systems"</span>,
+        <span class="json-str">"AI Integration"</span>
+        <span class="json-arr">]</span><br/>
+        <span class="json-brace">}</span>
+      </div>
+      <div class="skill-bars">
+        <div class="skill-row"><span>Python</span><div class="bar"><div class="bar-fill" style="--p:95%"></div></div><span class="pct">95%</span></div>
+        <div class="skill-row"><span>JAVA</span><div class="bar"><div class="bar-fill" style="--p:88%"></div></div><span class="pct">88%</span></div>
+        <div class="skill-row"><span>JavaScript</span><div class="bar"><div class="bar-fill" style="--p:78%"></div></div><span class="pct">78%</span></div>
+        <div class="skill-row"><span>PHP</span><div class="bar"><div class="bar-fill" style="--p:82%"></div></div><span class="pct">82%</span></div>
+        <div class="skill-row"><span>SQL</span><div class="bar"><div class="bar-fill" style="--p:90%"></div></div><span class="pct">90%</span></div>
+        <div class="skill-row"><span>Kubernetes</span><div class="bar"><div class="bar-fill" style="--p:72%"></div></div><span class="pct">72%</span></div>
+        <div class="skill-row"><span>ML / PyTorch</span><div class="bar"><div class="bar-fill" style="--p:85%"></div></div><span class="pct">85%</span></div>
+      </div>
+  
+    </div>
+  </div>
+
+  <!-- PROJECTS window -->
+  <div class="win" id="win-projects" style="top:200px;left:200px;width:620px;">
+    <div class="win-bar" onmousedown="dragStart(event,'win-projects')">
+      <span class="win-title">📁 ~/projects — [3 items]</span>
+      <div class="win-controls">
+        <button onclick="minimizeWindow('projects')">─</button>
+        <button onclick="closeWindow('projects')">✕</button>
+      </div>
+    </div>
+    <div class="win-body proj-body">
+      <div class="proj-card" onclick="openProjectDetail(0)">
+        <div class="proj-header">
+          <span class="proj-icon">🦀</span>
+          <div>
+            <div class="proj-name">RAGGING</div>
+            <div class="proj-lang"><span class="lang-dot rust"></span>Rust &nbsp;·&nbsp; 2.1k ⭐</div>
+          </div>
+          <div class="proj-badges"><span class="badge">LLM</span><span class="badge">Langchain</span></div>
+        </div>
+        <p class="proj-desc">Rag application used to retrieve information from pdfs and docs,answering user using that information</p>
+        <div class="proj-links">
+          <a href="#" class="proj-btn">⊞ Demo</a>
+          <a href="#" class="proj-btn">🐙 Code</a>
+        </div>
+      </div>
+
+      <div class="proj-card" onclick="openProjectDetail(1)">
+        <div class="proj-header">
+          <span class="proj-icon">🧠</span>
+          <div>
+            <div class="proj-name">Jarvis</div>
+            <div class="proj-lang"><span class="lang-dot python"></span>Python &nbsp;·&nbsp; 890 ⭐</div>
+          </div>
+          <div class="proj-badges"><span class="badge">ML</span><span class="badge">LLM</span></div>
+        </div>
+        <p class="proj-desc">An AI agent that understand what user need and responding to it.</p>
+        <div class="proj-links">
+          <a href="#" class="proj-btn">⊞ Demo</a>
+          <a href="#" class="proj-btn">🐙 Code</a>
+        </div>
+      </div>
+
+      <div class="proj-card" onclick="openProjectDetail(2)">
+        <div class="proj-header">
+          <span class="proj-icon">🌐</span>
+          <div>
+            <div class="proj-name">Friday</div>
+            <div class="proj-lang"><span class="lang-dot go"></span>Python &nbsp;·&nbsp; 1.3k ⭐</div>
+          </div>
+          <div class="proj-badges"><span class="badge">AI</span><span class="badge">Agent</span></div>
+        </div>
+        <p class="proj-desc">A powerful AI agent used to control system via voice and text</p>
+        <div class="proj-links">
+          <a href="#" class="proj-btn">⊞ Demo</a>
+          <a href="#" class="proj-btn">🐙 Code</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TERMINAL window -->
+  <div class="win" id="win-terminal" style="top:320px;left:50px;width:600px;">
+    <div class="win-bar terminal-bar" onmousedown="dragStart(event,'win-terminal')">
+      <div class="term-dots">
+        <span class="td red" onclick="closeWindow('terminal')"></span>
+        <span class="td yellow" onclick="minimizeWindow('terminal')"></span>
+        <span class="td green"></span>
+      </div>
+      <span class="win-title" style="flex:1;text-align:center;">bash — kishore@portfolio ~ </span>
+    </div>
+    <div class="win-body term-body" id="term-body" onclick="focusTermInput()">
+      <div id="term-output">
+        <div class="term-line banner-line">Welcome to <span class="hl">Kishore.OS</span> v2.0.26 — The Portfolio Terminal</div>
+        <div class="term-line">Type <span class="hl">help</span> to see available commands.</div>
+        <div class="term-line">&nbsp;</div>
+      </div>
+      <div class="term-input-row">
+        <span class="prompt">kishore@portfolio:~$ </span>
+        <input type="text" id="term-input" class="term-input" autocomplete="off" spellcheck="false" />
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT window -->
+  <div class="win" id="win-contact" style="top:140px;left:900px;width:380px;">
+    <div class="win-bar" onmousedown="dragStart(event,'win-contact')">
+      <span class="win-title">📨 contact.txt</span>
+      <div class="win-controls">
+        <button onclick="minimizeWindow('contact')">─</button>
+        <button onclick="closeWindow('contact')">✕</button>
+      </div>
+    </div>
+    <div class="win-body contact-body">
+      <div class="contact-header">
+        <span class="contact-title"># Let's Build Something</span><br/>
+        <span class="contact-sub">Drop me a message — I reply fast (usually) ⚡</span>
+      </div>
+      <form class="contact-form" onsubmit="sendContact(event)">
+        <label>Name</label>
+        <input type="text" placeholder="Your name" class="c-input" id="c-name"/>
+        <label>Email</label>
+        <input type="email" placeholder="you@example.com" class="c-input" id="c-email"/>
+        <label>Message</label>
+        <textarea placeholder="Hey Kishore, I want to talk about..." class="c-input c-textarea" id="c-msg"></textarea>
+        <button type="submit" class="c-send-btn">
+          <span>SEND_MESSAGE()</span>
+        </button>
+      </form>
+      <div class="contact-links">
+        <a href="mailto:kishoreloveksr@gmail.com" class="c-link">📧 kishoreloveksr@gmail.com</a>
+        <a href="https://github.com/kishore-cpu" class="c-link">🐙 github.com/kishore-cpu</a>
+        <a href="https://www.linkedin.com/in/k-kishore-350b00330?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="c-link">💼 linkedin.com/in/k-kishore</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Easter Egg window -->
+  <div class="win" id="win-easter" style="top:50%;left:50%;transform:translate(-50%,-50%);width:420px;display:none;">
+    <div class="win-bar" onmousedown="dragStart(event,'win-easter')">
+      <span class="win-title">🐧 sudo --fun</span>
+      <div class="win-controls">
+        <button onclick="closeEaster()">✕</button>
+      </div>
+    </div>
+    <div class="win-body easter-body">
+      <pre class="easter-art" id="easter-art"></pre>
+      <div class="easter-msg" id="easter-msg"></div>
+    </div>
+  </div>
+
+</div><!-- /desktop -->
+
+<!-- Notification toast -->
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
