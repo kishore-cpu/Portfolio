@@ -359,12 +359,12 @@ const commands = {
     });
   },
   github() {
-    printLine('<span class="term-success">→ Opening github.com/alexchen</span>');
+    printLine('<span class="term-success">→ Opening https://github.com/kishore-cpu</span>');
     showToast('🐙 GitHub opened!');
   },
   neofetch() {
     const lines = [
-      '          ██████            <span class="hl">alex@portfolio</span>',
+      '          ██████            <span class="hl">kishore@portfolio</span>',
       '         ████████           ─────────────────',
       '        ██kishore██          <span class="term-success">OS:</span>     Kishore.OS v2.0.26',
       '       ████████████         <span class="term-success">Host:</span>    Dharapuram,TN,IN',
